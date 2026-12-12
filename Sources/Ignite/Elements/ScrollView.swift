@@ -13,8 +13,9 @@
 ///
 /// ```swift
 /// ScrollView(.vertical, snap: .proximity) {
-///     Text("First chapter").scrollSnapAlignment(.center)
-///     Text("Second chapter").scrollSnapAlignment(.center)
+///     ForEach(1...12) { number in
+///         Text("Chapter \(number)").scrollSnapAlignment(.center)
+///     }
 /// }
 /// .style(.height, "12rem")
 /// .accessibilityLabel("Chapters")

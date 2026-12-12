@@ -48,6 +48,23 @@ class ScrollViewTests: IgniteTestSuite {
         #expect(output == "<div><p>Inline</p></div>")
     }
 
+    @Test("A constrained scroll view containing a sequence", .publishingContext())
+    func chapters() {
+        let view = ScrollView(.vertical, snap: .proximity) {
+            ForEach(1...12) { number in
+                Text("Chapter \(number)").scrollSnapAlignment(.center)
+            }
+        }
+        .style(.height, "12rem")
+        .accessibilityLabel("Chapters")
+
+        let output = view.markupString()
+        #expect(output.contains("height: 12rem"))
+        for number in 1...12 {
+            #expect(output.contains("<p style=\"scroll-snap-align: center\">Chapter \(number)</p>"))
+        }
+    }
+
     @Test("Vertical snap targets line up at the start", .publishingContext())
     func start() {
         let output = ScrollView(snap: .proximity) {
